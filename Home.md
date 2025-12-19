@@ -1,1 +1,4 @@
-Welcome to the occurrence.nvim wiki!
+- [Home](Home)
+- [Custom Operators](Custom-Operators)
+- [Integrations](Integrations)
+- [API Reference](API-Reference)
