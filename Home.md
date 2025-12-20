@@ -1,4 +1,6 @@
 - [Home](Home)
 - [Custom Operators](Custom-Operators)
 - [Integrations](Integrations)
+  - [multicursor.nvim](Integrations/multicursor-nvim)
+  - [mini-surround](Integrations/mini-surround)
 - [API Reference](API-Reference)
