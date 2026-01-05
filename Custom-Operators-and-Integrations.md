@@ -161,6 +161,14 @@ Integrate with [mini.surround](https://github.com/echasnovski/mini.surround) to:
 - Prompt for surround characters (quotes, brackets, tags, etc.)
 - Respect mini.surround's configuration
 
+### [Snacks picker](Integration:-Snacks-picker)
+
+Integrate with [snacks.nvim picker](https://github.com/folke/snacks.nvim/blob/main/docs/picker.md) to:
+
+- Use snacks picker to see all occurrences
+- Use snacks picker to toggle marks on occurrences
+- Use snacks picker filtering to quickly mark only matching occurrences
+
 ## See Also
 
 - [API Reference](API-Reference)
