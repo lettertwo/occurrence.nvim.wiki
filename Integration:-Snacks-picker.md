@@ -122,3 +122,9 @@ Integrate with [snacks.nvim picker](https://github.com/folke/snacks.nvim/blob/ma
 ## How it works
 
 The integration defines a custom snacks picker source named "occurrences". When triggered, it retrieves all occurrences from the current buffer using the `occurrence` API. The picker displays each occurrence along with its line number and highlights.
+
+## See Also
+
+- [snacks.nvim Picker Documentation](https://github.com/folke/snacks.nvim/blob/main/docs/picker.md)
+- [Custom Operators and Integrations](Custom-Operators-and-Integrations)
+- [API Reference](https://github.com/lettertwo/occurrence.nvim?tab=readme-ov-file#api-reference)

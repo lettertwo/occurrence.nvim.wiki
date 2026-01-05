@@ -167,8 +167,4 @@ end
 
 ## See Also
 
-- [API Reference](API-Reference)
-
-```
-
-```
+- [API Reference](https://github.com/lettertwo/occurrence.nvim?tab=readme-ov-file#api-reference)

@@ -146,4 +146,4 @@ If `false`:
 
 - [mini.surround documentation](https://github.com/echasnovski/mini.surround)
 - [Custom Operators and Integrations](Custom-Operators-and-Integrations)
-- [API Reference](API-Reference)
+- [API Reference](https://github.com/lettertwo/occurrence.nvim?tab=readme-ov-file#api-reference)
