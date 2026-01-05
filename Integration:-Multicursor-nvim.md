@@ -224,5 +224,5 @@ Before: foo bar foo
 ## See Also
 
 - [multicursor.nvim documentation](https://github.com/jake-stewart/multicursor.nvim)
-- [Custom Operators](Custom-Operators) - Learn about async operators
-- [Integrations](Integrations) - Other integrations
+- [Custom Operators and Integrations](Custom-Operators-and-Integrations)
+- [API Reference](API-Reference)

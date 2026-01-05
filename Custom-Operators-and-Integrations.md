@@ -1,39 +1,6 @@
-occurrence.nvim can be integrated with other plugins to create powerful workflows. This page provides details about techniques for integration, and subsequent pages provide examples of integrating with popular plugins.
+# Custom Operators
 
-Integrations leverage:
-
-- **Custom operators** - Call into other plugins from occurrence operators
-- **Before hooks** - Setup phase for user prompts or state initialization
-- **Async API** - Handle async plugin APIs, or integrate with LSP, async APIs like `vim.ui.input`, etc.
-- **Events** - React to occurrence lifecycle changes
-
-See [Custom Operators](Custom-Operators) and the [API Reference](API-Reference) for the building blocks.
-
-Have an integration to share? Please contribute to the [wiki](https://github.com/lettertwo/occurrence.nvim/wiki)!
-
-## Example Integrations
-
-These examples are fully implemented and can be copied into your configuration.
-
-### [multicursor.nvim](Integrations/Multicursor-nvim)
-
-Integrate with [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim) to:
-
-- Override the `change` operator to spawn multiple cursors at marked occurrences
-- Add custom `I` and `A` operators for cursor placement
-- Seamlessly transition from occurrence mode to multicursor editing
-
-**Use case:** Quickly spawn cursors at all marked occurrences and edit them simultaneously.
-
-### [mini.surround](Integrations/Mini-surround)
-
-Integrate with [mini.surround](https://github.com/echasnovski/mini.surround) to:
-
-- Add a `gs` operator to surround all marked occurrences
-- Prompt for surround characters (quotes, brackets, tags, etc.)
-- Respect mini.surround's configuration
-
-**Use case:** Surround multiple words/selections with quotes, brackets, or custom delimiters in one operation.
+> TODO
 
 ## Common Patterns
 
@@ -159,11 +126,44 @@ operator = function(current, ctx)
 end
 ```
 
+# Integrations
+
+occurrence.nvim can be integrated with other plugins to create powerful workflows. This page provides details about techniques for integration, and subsequent pages provide examples of integrating with popular plugins.
+
+Integrations leverage:
+
+- **Custom operators** - Call into other plugins from occurrence operators
+- **Before hooks** - Setup phase for user prompts or state initialization
+- **Async API** - Handle async plugin APIs, or integrate with LSP, async APIs like `vim.ui.input`, etc.
+- **Events** - React to occurrence lifecycle changes
+
+See [Custom Operators](#custom-operators) and the [API Reference](API-Reference) for the building blocks.
+
+Have an integration to share? Please contribute to the [wiki](https://github.com/lettertwo/occurrence.nvim/wiki)!
+
+## Example Integrations
+
+These examples are fully implemented and can be copied into your configuration.
+
+### [multicursor.nvim](Integration:-Multicursor-nvim)
+
+Integrate with [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim) to:
+
+- Override the `change` operator to spawn multiple cursors at marked occurrences
+- Add custom `I` and `A` operators for cursor placement
+- Seamlessly transition from occurrence mode to multicursor editing
+
+### [mini.surround](Integration:-Mini-surround)
+
+Integrate with [mini.surround](https://github.com/echasnovski/mini.surround) to:
+
+- Add a `gs` operator to surround all marked occurrences
+- Prompt for surround characters (quotes, brackets, tags, etc.)
+- Respect mini.surround's configuration
+
 ## See Also
 
-- [Custom Operators](Custom-Operators) - Learn about creating custom operators
-- [API Reference](API-Reference) - Full API documentation
-- [Events](Events) - Occurrence lifecycle events
+- [API Reference](API-Reference)
 
 ```
 

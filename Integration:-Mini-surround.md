@@ -145,5 +145,5 @@ If `false`:
 ## See Also
 
 - [mini.surround documentation](https://github.com/echasnovski/mini.surround)
-- [Custom Operators](Custom-Operators) - Learn about before hooks
-- [Integrations](Integrations) - Other integrations
+- [Custom Operators and Integrations](Custom-Operators-and-Integrations)
+- [API Reference](API-Reference)
