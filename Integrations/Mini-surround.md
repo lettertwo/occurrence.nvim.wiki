@@ -111,7 +111,7 @@ Before: content more content
 4. Type 'div' -> <div>content</div> more <div>content</div>
 ```
 
-## How It Works
+## How it works
 
 ### Before Hook
 

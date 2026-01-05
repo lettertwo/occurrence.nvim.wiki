@@ -7,7 +7,7 @@ This integration allows you to:
 1. Change (using `c` operator) all occurrences simultaneously with a cursor at each location
 2. Use `I` and `A` operators to place cursors at the start/end of marks
 
-## Example: multicursor change
+## Changing Occurrences with Multiple Cursors
 
 Add this to your occurrence.nvim setup:
 
@@ -65,58 +65,6 @@ require("occurrence").setup({
         end
       end,
     },
-    ["I"] = {
-      desc = "Add cursors at marked occurrences",
-      before = function(marks, ctx)
-        local ok, multicursor = pcall(require, "multicursor-nvim")
-        if ok and multicursor then
-          return function(done)
-            multicursor.action(function(cursors)
-              for i, mark in ipairs(marks) do
-                if i == 1 then
-                  cursors:mainCursor():setPos(mark[2].start:to_pos())
-                else
-                  cursors:addCursor():setPos(mark[2].start:to_pos())
-                end
-              end
-              done(false)
-              ctx.occurrence:dispose()
-            end)
-          end
-        end
-        return false
-      end,
-      operator = function()
-        -- Operator is a no-op since work is done in before hook
-        return false
-      end,
-    },
-    ["A"] = {
-      desc = "Add cursors after marked occurrences",
-      before = function(marks, ctx)
-        local ok, multicursor = pcall(require, "multicursor-nvim")
-        if ok and multicursor then
-          return function(done)
-            multicursor.action(function(cursors)
-              for i, mark in ipairs(marks) do
-                if i == 1 then
-                  cursors:mainCursor():setPos(mark[2].stop:to_pos())
-                else
-                  cursors:addCursor():setPos(mark[2].stop:to_pos())
-                end
-              end
-              done(false)
-              ctx.occurrence:dispose()
-            end)
-          end
-        end
-        return false
-      end,
-      operator = function()
-        -- Operator is a no-op since work is done in before hook
-        return false
-      end,
-    },
   }
 })
 ```
@@ -138,7 +86,7 @@ Before: foo bar foo baz foo
 3. Type 'hello<esc>' -> "hello bar hello baz hello"
 ```
 
-### How It Works
+### How it Works
 
 1. **Before hook:** Checks if multicursor.nvim is available, stores in context
 2. **Operator (async):** For each mark:
@@ -154,9 +102,9 @@ Before: foo bar foo baz foo
 local range = assert(ctx.occurrence.extmarks:get_mark(current.id))
 ```
 
-Since we're modifying the buffer as we process marks, positions shift, we need to get the current range from extmarks rather than using the cached `current.range`.
+This operator is directly modifying the buffer for each occurrence, which is different from how most occurrence operators work (which typically return string values that will be inserted at the mark positions after processing all occurrences).
 
-Note that this is different from how most occurrence operators work, which typically return string values that will be inserted at the mark positions after processing all occurrences, rather than directly modifying the buffer.
+Since we're modifying the buffer as we process marks, mark positions may shift, so we need to get the current range from extmarks (rather than using the cached `current.range`).
 
 #### Builtin Operator Fallback
 
@@ -185,7 +133,7 @@ end
 
 Dispose occurrence and enter insert mode after processing the last mark. Use `vim.schedule` to ensure mode change happens after operator completes.
 
-## Example: Adding cursors before/after occurrences
+## Adding Cursors Before or After Occurrences
 
 Add this to your `occurrence.nvim` setup:
 
@@ -265,7 +213,7 @@ Before: foo bar foo
 
 `A` is similar to `I`, but places cursors at the end of each mark.
 
-### How It Works
+### How it Works
 
 1. **Before hook (async):**
    - Creates all cursors at once
