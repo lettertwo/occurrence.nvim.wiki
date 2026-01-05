@@ -1,6 +1,45 @@
-# Custom Operators
+## Custom Operators
 
 > TODO
+
+## Integrations
+
+occurrence.nvim can be integrated with other plugins to create powerful workflows. This page provides details about techniques for integration, and subsequent pages provide examples of integrating with popular plugins.
+
+Integrations leverage:
+
+- **Custom operators** - Call into other plugins from occurrence operators
+- **Before hooks** - Setup phase for user prompts or state initialization
+- **Async API** - Handle async plugin APIs, or integrate with LSP, async APIs like `vim.ui.input`, etc.
+- **Events** - React to occurrence lifecycle changes
+
+See [Custom Operators](#custom-operators) and the [API Reference](API-Reference) for the building blocks.
+
+Have an integration to share? Please contribute to the [wiki](https://github.com/lettertwo/occurrence.nvim/wiki)!
+
+### [multicursor.nvim](Integration:-Multicursor-nvim)
+
+Integrate with [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim) to:
+
+- Override the `change` operator to spawn multiple cursors at marked occurrences
+- Add custom `I` and `A` operators for cursor placement
+- Seamlessly transition from occurrence mode to multicursor editing
+
+### [mini.surround](Integration:-Mini-surround)
+
+Integrate with [mini.surround](https://github.com/echasnovski/mini.surround) to:
+
+- Add a `gs` operator to surround all marked occurrences
+- Prompt for surround characters (quotes, brackets, tags, etc.)
+- Respect mini.surround's configuration
+
+### [Snacks picker](Integration:-Snacks-picker)
+
+Integrate with [snacks.nvim picker](https://github.com/folke/snacks.nvim/blob/main/docs/picker.md) to:
+
+- Use snacks picker to see all occurrences
+- Use snacks picker to toggle marks on occurrences
+- Use snacks picker filtering to quickly mark only matching occurrences
 
 ## Common Patterns
 
@@ -125,49 +164,6 @@ operator = function(current, ctx)
   return "replacement text"
 end
 ```
-
-# Integrations
-
-occurrence.nvim can be integrated with other plugins to create powerful workflows. This page provides details about techniques for integration, and subsequent pages provide examples of integrating with popular plugins.
-
-Integrations leverage:
-
-- **Custom operators** - Call into other plugins from occurrence operators
-- **Before hooks** - Setup phase for user prompts or state initialization
-- **Async API** - Handle async plugin APIs, or integrate with LSP, async APIs like `vim.ui.input`, etc.
-- **Events** - React to occurrence lifecycle changes
-
-See [Custom Operators](#custom-operators) and the [API Reference](API-Reference) for the building blocks.
-
-Have an integration to share? Please contribute to the [wiki](https://github.com/lettertwo/occurrence.nvim/wiki)!
-
-## Example Integrations
-
-These examples are fully implemented and can be copied into your configuration.
-
-### [multicursor.nvim](Integration:-Multicursor-nvim)
-
-Integrate with [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim) to:
-
-- Override the `change` operator to spawn multiple cursors at marked occurrences
-- Add custom `I` and `A` operators for cursor placement
-- Seamlessly transition from occurrence mode to multicursor editing
-
-### [mini.surround](Integration:-Mini-surround)
-
-Integrate with [mini.surround](https://github.com/echasnovski/mini.surround) to:
-
-- Add a `gs` operator to surround all marked occurrences
-- Prompt for surround characters (quotes, brackets, tags, etc.)
-- Respect mini.surround's configuration
-
-### [Snacks picker](Integration:-Snacks-picker)
-
-Integrate with [snacks.nvim picker](https://github.com/folke/snacks.nvim/blob/main/docs/picker.md) to:
-
-- Use snacks picker to see all occurrences
-- Use snacks picker to toggle marks on occurrences
-- Use snacks picker filtering to quickly mark only matching occurrences
 
 ## See Also
 
