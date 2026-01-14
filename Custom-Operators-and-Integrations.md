@@ -188,12 +188,41 @@ require("occurrence").setup({
 })
 ```
 
+### Operator After Hook
+
+You can also define an `after` hook to run once after all marks have been processed. This can be useful for cleanup or final actions.
+
+For example, you might want to dispose of the occurrence after processing, regardless of how many marks were processed:
+
+```lua
+require("occurrence").setup({
+  operators = {
+    my_operator = {
+      desc = "My operator with after hook",
+      operator = function(mark, ctx)
+        -- Process each mark
+      end,
+      after = function(marks, ctx)
+        print("Processed " .. #marks .. " marks.")
+        ctx.occurrence:dispose()
+      end,
+    }
+  }
+})
+```
+
 **Key points about operators:**
 
+- The `before` hook runs once before processing marks and receives a list of all marks
+- The `operator` function runs for each mark and receives the current mark
+- The `after` hook runs once after all marks are processed and receives the list of processed marks
+- Both `before` and `operator` can be async by returning a function that accepts `done`
 - Async operations are sized to 10 concurrent operations by default (configurable via `batch_size`)
-- The `before` hook runs once before processing marks
-- The `operator` function runs for each mark
-- Both can be async by returning a function that accepts `done`
+- Returning a string or array from `operator` (or passing a string to `done`) replaces the occurrence text
+- Returning `false` from `before` or `operator` (or passing `false` to `done`) cancels further processing
+- Returning `nil` or `true` from `operator` (or passing `nil` or `true` to `done`) performs side effects (like yanking to register) only (no text replacement)
+- The `ctx` object can be used to share state between `before`, `operator`, and `after` hooks
+- The `after` hook recieves the list of processed marks with updated locations, as they may have changed during processing
 
 ## Fixed Operators
 
@@ -252,6 +281,7 @@ Integrations leverage:
 
 - **Custom operators** - Call into other plugins from occurrence operators
 - **Before hooks** - Setup phase for user prompts or state initialization
+- **After hooks** - Cleanup or finalization after all marks are processed
 - **Async API** - Handle async plugin APIs, or integrate with LSP, async APIs like `vim.ui.input`, etc.
 - **Events** - React to occurrence lifecycle changes
 
