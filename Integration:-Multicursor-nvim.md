@@ -31,36 +31,22 @@ require("occurrence").setup({
         if ctx.mc == nil then
           -- Fallback to builtin change operator
           return require("occurrence.api").change.operator(current, ctx)
+        else
+          return {}
         end
-        return function(done)
-          -- Get updated range, as we're modifying the buffer as we go,
-          -- and marks may have shifted.
-          local range = assert(ctx.occurrence.extmarks:get_mark(current.id))
-          -- Clear the occurrence text to prepare for multicursor input
-          vim.api.nvim_buf_set_text(
-            ctx.occurrence.buffer,
-            range.start.line,
-            range.start.col,
-            range.stop.line,
-            range.stop.col,
-            {}
-          )
-          -- Add a cursor at the occurrence position
+      end,
+      after = function(marks, ctx)
+        if ctx.mc ~= nil then
           ctx.mc.action(function(cursors)
-            if current.index == 1 then
-              cursors:mainCursor():setPos(range.start:to_pos())
-            else
-              cursors:addCursor():setPos(range.start:to_pos())
+            for i, mark in ipairs(marks) do
+              if i == 1 then
+                cursors:mainCursor():setPos(mark[2].start:to_pos())
+              else
+                cursors:addCursor():setPos(mark[2].start:to_pos())
+              end
             end
-            -- After processing the last occurrence,
-            -- exit occurrence mode and enter insert mode
-            if current.index >= #ctx.marks then
-              vim.schedule(function()
-                ctx.occurrence:dispose()
-                vim.cmd.startinsert()
-              end)
-            end
-            done(true) -- `true` yanks the occurrence text to the current register
+            ctx.occurrence:dispose()
+            vim.cmd.startinsert()
           end)
         end
       end,
@@ -89,22 +75,9 @@ Before: foo bar foo baz foo
 ### How it Works
 
 1. **Before hook:** Checks if multicursor.nvim is available, stores in context
-2. **Operator (async):** For each mark:
-   - Gets the current range (may have shifted from previous edits)
+2. **Operator:** For each mark:
    - Clears the text at that position
-   - Adds a cursor via multicursor.nvim
-   - On last mark: disposes occurrence and enters insert mode
-3. **Returns `true`:** Yanks original text to register (like normal `c`)
-
-#### Getting Updated Ranges
-
-```lua
-local range = assert(ctx.occurrence.extmarks:get_mark(current.id))
-```
-
-This operator is directly modifying the buffer for each occurrence, which is different from how most occurrence operators work (which typically return string values that will be inserted at the mark positions after processing all occurrences).
-
-Since we're modifying the buffer as we process marks, mark positions may shift, so we need to get the current range from extmarks (rather than using the cached `current.range`).
+3. **After hook:** Creates cursors at each updated mark position, disposes occurrence, enters insert mode
 
 #### Builtin Operator Fallback
 
@@ -123,15 +96,13 @@ This allows the operator to work even if multicursor.nvim isn't installed.
 #### Disposing and Mode Switching
 
 ```lua
-if current.index >= #ctx.marks then
-  vim.schedule(function()
-    ctx.occurrence:dispose()
-    vim.cmd.startinsert()
-  end)
+after = function(marks, ctx)
+  ctx.occurrence:dispose()
+  vim.cmd.startinsert()
 end
 ```
 
-Dispose occurrence and enter insert mode after processing the last mark. Use `vim.schedule` to ensure mode change happens after operator completes.
+Dispose occurrence and enter insert mode after processing the marks.
 
 ## Adding Cursors Before or After Occurrences
 

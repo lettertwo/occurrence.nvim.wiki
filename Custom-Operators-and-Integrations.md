@@ -192,6 +192,11 @@ require("occurrence").setup({
 
 You can also define an `after` hook to run once after all marks have been processed. This can be useful for cleanup or final actions.
 
+The `after` function receives two parameters:
+
+- `marks`: Array of updated marks
+- `ctx`: Operator Context (same as for `operator` function)
+
 For example, you might want to dispose of the occurrence after processing, regardless of how many marks were processed:
 
 ```lua
@@ -351,23 +356,6 @@ before = function(marks, ctx)
         done() -- Continue
       end
     end)
-  end
-end
-```
-
-### Post-Operator Cleanup
-
-```lua
-operator = function(current, ctx)
-  return function(done)
-    -- After processing last mark
-    if current.index >= #ctx.marks then
-      vim.schedule(function()
-        ctx.occurrence:dispose()
-        vim.cmd.startinsert() -- or any other mode
-      end)
-    end
-    done()
   end
 end
 ```
