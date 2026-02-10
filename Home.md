@@ -7,7 +7,9 @@ In addition to the above, the wiki contains a collection of custom integrations 
 
 Using the occurrence operator-modifier:
 
-https://github.com/user-attachments/assets/fcc4b6f5-fa77-47cc-b140-e7e402828b16
+
+https://github.com/user-attachments/assets/2c7bb264-b93d-4f21-ad5f-f8d6b17550b8
+
 
 Using the operator-modifier with a count:
 
