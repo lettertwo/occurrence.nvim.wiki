@@ -2,3 +2,20 @@
 - [API Reference](https://github.com/lettertwo/occurrence.nvim?tab=readme-ov-file#api-reference)
 
 In addition to the above, the wiki contains a collection of custom integrations with other Neovim plugins that are ready to drop into your config and demonstrate how to extend the functionality of occurrence.nvim.
+
+## Demos
+
+Using the occurrence operator-modifier:
+
+https://github.com/user-attachments/assets/fcc4b6f5-fa77-47cc-b140-e7e402828b16
+
+Using the operator-modifier with a count:
+
+https://github.com/user-attachments/assets/ba898088-689b-4708-9dec-763cc2ea0dda
+
+Selective editing in occurrence mode:
+
+https://github.com/user-attachments/assets/858ae5c6-8f9e-4408-ad60-52938b082782
+
+
+
