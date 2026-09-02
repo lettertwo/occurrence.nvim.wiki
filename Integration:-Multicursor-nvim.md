@@ -1,3 +1,21 @@
+On Neovim 0.13+, occurrence.nvim hands marked occurrences to Neovim's built-in [`:h multicursor`](https://neovim.io/doc/user/repeat/#_multiple-cursors) with no configuration. The recipe further down this page is for older Neovim, using the third-party [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim).
+
+## Native multicursor (Neovim 0.13+)
+
+Nothing to set up. When the running Neovim exposes `vim.api.nvim_mcursor`, these keys are bound automatically in occurrence mode:
+
+- `Q` converts all marks (or, in visual mode, the marks in the selection) to native cursors.
+- `I` / `A` convert the marks within a motion to cursors on their first or last character, e.g. `Iip`, `Aip`. After `Aip`, press `a` to append after every occurrence.
+- `c` deletes the marks in a motion, places cursors, and enters insert (`cip`, or `coip` in operator-pending mode). This replaces the prompt-based `change` as the default `c`; restore the prompt with `operators = { c = "change" }`.
+
+Each of these disposes occurrence mode and hands the buffer to Neovim, since native multicursor has no mode of its own for occurrence to track. Cursors start in follow-mode (`:h q=`), so motions replay at every cursor; set `follow_cursors = false` to turn that off, or press `q=` after the handoff to toggle it. On Neovim without `nvim_mcursor` these keys are not bound, so the plugin behaves as it always has.
+
+See the [README](https://github.com/lettertwo/occurrence.nvim?tab=readme-ov-file#native-multicursor) for the full option and operator reference.
+
+---
+
+## Using multicursor.nvim (Neovim < 0.13)
+
 Integrate occurrence.nvim with [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim) to create a powerful multicursor workflow.
 
 ## Overview
